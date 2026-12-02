@@ -2,10 +2,21 @@ import { describe, expect, it } from "vitest";
 import { apca, contrast, isHex, luminance } from "../src/color.js";
 import { eras } from "../src/eras/index.js";
 import { deriveAnsi } from "../src/ansi.js";
-import { hexToOklch } from "../src/oklch.js";
+import { deltaE, hexToOklch } from "../src/oklch.js";
 
 const AA = 4.5;
 const LARGE = 3;
+/** Chroma ceilings. The status bar (`brand`) is exempt: it is where the era is loud. */
+const SYNTAX_CHROMA = 0.14;
+const ACCENT_CHROMA = 0.15;
+/**
+ * OKLab distance floors between roles that sit next to each other in code.
+ * Catppuccin Mocha's and One Dark's closest pairs measure 0.09 and 0.10.
+ * Property is a deliberately quiet tint, so it gets a lower floor.
+ */
+const ROLE_DISTANCE = 0.07;
+const PROPERTY_DISTANCE = 0.04;
+const CORE_ROLES = ["keyword", "storage", "string", "number", "function", "type", "variable", "comment"] as const;
 
 describe.each(eras.map((era) => [era.slug, era] as const))("%s palette", (_slug, era) => {
   it("has unique slug and label", () => {
@@ -86,6 +97,26 @@ describe.each(eras.map((era) => [era.slug, era] as const))("%s palette", (_slug,
     }
     for (const [k, hex] of Object.entries(era.status)) {
       expect(lc(hex), k).toBeGreaterThanOrEqual(60);
+    }
+  });
+
+  it("keeps syntax and accent chroma under the ceilings", () => {
+    for (const [k, hex] of Object.entries(era.syntax)) {
+      expect(hexToOklch(hex).c, k).toBeLessThanOrEqual(SYNTAX_CHROMA + 0.002);
+    }
+    expect(hexToOklch(era.accent).c, "accent").toBeLessThanOrEqual(ACCENT_CHROMA + 0.002);
+    expect(hexToOklch(era.accent2).c, "accent2").toBeLessThanOrEqual(ACCENT_CHROMA + 0.002);
+  });
+
+  it("keeps syntax roles far enough apart to tell them apart", () => {
+    for (let i = 0; i < CORE_ROLES.length; i++) {
+      for (let j = i + 1; j < CORE_ROLES.length; j++) {
+        const [a, b] = [CORE_ROLES[i], CORE_ROLES[j]];
+        expect(deltaE(era.syntax[a], era.syntax[b]), `${a} vs ${b}`).toBeGreaterThanOrEqual(ROLE_DISTANCE);
+      }
+    }
+    for (const role of CORE_ROLES) {
+      expect(deltaE(era.syntax.property, era.syntax[role]), `property vs ${role}`).toBeGreaterThanOrEqual(PROPERTY_DISTANCE);
     }
   });
 

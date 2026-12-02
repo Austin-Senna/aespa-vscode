@@ -1,5 +1,13 @@
 # Change Log
 
+## [Unreleased]
+
+- Drama, LEMONADE and Whiplash are retuned. Drama and LEMONADE drop from syntax chroma up to 0.24 to 0.13 or under, with a darker oxblood status bar for Drama and a sherbet-lemon one for LEMONADE in place of full crimson and neon yellow. Whiplash keeps its black and silver chrome but its syntax now spans steel blue, sky, mint and lavender with one warm silver, instead of five neighbouring blues.
+- Every era now stays under a chroma ceiling (0.14 for syntax, 0.15 for the UI accents), and a test enforces it. Girls, Rich Man, MY WORLD and KISS N TELL come down to fit; Girls' status bar drops from `#ff2bd6` to `#d94ab8`.
+- Syntax roles are now a minimum perceptual distance apart in every era, so a function, a variable, a string and a type never land on near-identical colors. Savage, Armageddon, Next Level, Dirty Work and Rich Man had pairs that were hard to tell apart; all twelve eras were nudged by the smallest amount that clears the floor.
+- Redrawn era motifs on the plain file and folder, each now an object from the era: a staircase for Next Level (was chevrons), claw marks for Savage (was a broken ring), a glitched pixel heart for Girls (was bars), a chili pepper for MY WORLD (was a lollipop), a clapperboard for Drama (was antlers), a crop circle for Armageddon (was a starburst) and a guitar pick for Rich Man (was a snowflake).
+- New extension icon and a photo banner at the top of the README.
+
 ## [0.1.1] - 2026-10-07
 
 - Hand-tuned palettes for all twelve eras. Backgrounds carry the era tint at up to 3x the old chroma, and syntax chroma goes up to 0.20 for vivid eras, so the eras no longer collapse into the same pastel-on-grey look.

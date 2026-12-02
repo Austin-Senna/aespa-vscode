@@ -16,11 +16,12 @@ export const dirtyWork = derive({
   brand: "#7a3f22",
   brandText: "#e2bd6a",
   hues: {
-    keyword: { h: 82, c: 0.12, l: 0.82 },
-    storage: { h: 42, c: 0.17, l: 0.79 },
-    string: { h: 250, c: 0.02, l: 0.85 },
-    number: { h: 62, c: 0.14, l: 0.81 },
-    function: { h: 90, c: 0.09, l: 0.9 },
-    type: { h: 230, c: 0.045, l: 0.8 },
+    keyword: { h: 99, c: 0.125, l: 0.82 },
+    storage: { h: 36, c: 0.125, l: 0.79 },
+    string: { h: 268, c: 0.035, l: 0.84 },
+    number: { h: 68, c: 0.14, l: 0.8 },
+    function: { h: 86, c: 0.1, l: 0.91 },
+    type: { h: 231, c: 0.05, l: 0.77 },
+    property: { h: 92, c: 0.05, l: 0.84 },
   },
 });
