@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { themeContributions, iconThemeContributions } from "../src/build.js";
-import { ERA_THEMES, eraForColorTheme, eraForIconTheme, randomEra, repairedColorTheme, stepEra, syncTarget } from "../src/extension/eras.js";
+import { ERA_THEMES, eraForColorTheme, eraForIconTheme, iconThemeAfterToggle, randomEra, repairedColorTheme, stepEra, syncTarget } from "../src/extension/eras.js";
 
 describe("era helpers", () => {
   it("knows all twelve eras with distinct ids", () => {
@@ -63,5 +63,28 @@ describe("era helpers", () => {
     }
     expect(randomEra("aespa-savage", () => 0).slug).toBe("black-mamba");
     expect(randomEra("aespa-savage", () => 0.999).slug).toBe("kiss-n-tell");
+  });
+});
+
+describe("file icons toggle", () => {
+  it("turning on puts the active era's icons in place", () => {
+    expect(iconThemeAfterToggle(true, "aespa-drama", "vs-seti", undefined)).toEqual({ value: "aespa-drama-icons" });
+  });
+
+  it("turning on leaves icons alone when they already match or no era is active", () => {
+    expect(iconThemeAfterToggle(true, "aespa-drama", "aespa-drama-icons", undefined)).toBeUndefined();
+    expect(iconThemeAfterToggle(true, "Default Dark Modern", "vs-seti", undefined)).toBeUndefined();
+  });
+
+  it("turning off hands back the icon theme that was there before", () => {
+    expect(iconThemeAfterToggle(false, "aespa-drama", "aespa-drama-icons", "material-icon-theme")).toEqual({ value: "material-icon-theme" });
+  });
+
+  it("turning off with nothing remembered resets to the default icon theme", () => {
+    expect(iconThemeAfterToggle(false, "aespa-drama", "aespa-drama-icons", undefined)).toEqual({ value: undefined });
+  });
+
+  it("turning off leaves a non-aespa icon theme alone", () => {
+    expect(iconThemeAfterToggle(false, "aespa-drama", "material-icon-theme", "vs-seti")).toBeUndefined();
   });
 });

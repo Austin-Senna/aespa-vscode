@@ -2,7 +2,7 @@
   "name": "aespa-themes",
   "displayName": "aespa Themes",
   "description": "Twelve VS Code color themes with matching file icons, one per aespa era. From Black Mamba's violet dreamscape to LEMONADE's lemon and lime on black.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "AustinSenna",
   "repository": {
     "type": "git",
@@ -19,6 +19,10 @@
   "homepage": "https://github.com/Austin-Senna/aespa-vscode#readme",
   "bugs": {
     "url": "https://github.com/Austin-Senna/aespa-vscode/issues"
+  },
+  "vsce": {
+    "baseContentUrl": "https://github.com/Austin-Senna/aespa-vscode/blob/main/aespa-themes",
+    "baseImagesUrl": "https://raw.githubusercontent.com/Austin-Senna/aespa-vscode/main/aespa-themes"
   },
   "keywords": [
     "aespa",
@@ -201,18 +205,23 @@
         "category": "aespa"
       },
       {
-        "command": "aespa.syncIcons",
-        "title": "Match Icon Theme to Color Theme",
+        "command": "aespa.toggleFileIcons",
+        "title": "Toggle File Icons",
         "category": "aespa"
       }
     ],
     "configuration": {
       "title": "aespa Themes",
       "properties": {
+        "aespa.fileIcons": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use each era's file and folder icons. Turn off to keep your own file icon theme: eras then change colors only, and the icon theme you had before comes back."
+        },
         "aespa.syncIconTheme": {
           "type": "boolean",
           "default": true,
-          "description": "Keep an era's color theme and file icon theme together: picking either one from the normal theme pickers switches the other to the same era."
+          "description": "Keep an era's color theme and file icon theme together: picking either one from the normal theme pickers switches the other to the same era. Has no effect when aespa.fileIcons is off."
         },
         "aespa.statusBar": {
           "type": "boolean",

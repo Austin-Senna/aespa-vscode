@@ -56,6 +56,20 @@ export function syncTarget(changed: ThemeSetting, colorTheme: string | undefined
   return era && eraForColorTheme(colorTheme)?.slug !== era.slug ? { setting: "color", value: era.colorTheme } : undefined;
 }
 
+/**
+ * What to write to `workbench.iconTheme` when `aespa.fileIcons` flips, if anything.
+ * Turning it on puts the active era's icons in place. Turning it off, while an
+ * era's icons are showing, hands back `previous`: the icon theme that was active
+ * before the extension replaced it, or undefined to fall back to VS Code's default.
+ */
+export function iconThemeAfterToggle(enabled: boolean, colorTheme: string | undefined, iconTheme: string | undefined, previous: string | undefined): { value: string | undefined } | undefined {
+  if (enabled) {
+    const era = eraForColorTheme(colorTheme);
+    return era && iconTheme !== era.iconTheme ? { value: era.iconTheme } : undefined;
+  }
+  return eraForIconTheme(iconTheme) ? { value: previous } : undefined;
+}
+
 /** Step through eras in release order, wrapping. A non-era current theme starts from the first. */
 export function stepEra(currentColorTheme: string | undefined, delta: 1 | -1): EraThemeIds {
   const current = eraForColorTheme(currentColorTheme);
