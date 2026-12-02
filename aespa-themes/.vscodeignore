@@ -9,3 +9,5 @@ tsconfig.json
 vitest.config.ts
 **/*.ts
 *.vsix
+resources/banner.jpg
+resources/screenshots/**

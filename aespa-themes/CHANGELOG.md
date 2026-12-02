@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.1.3] - 2026-12-02
+
+- New setting `aespa.fileIcons` and command **aespa: Toggle File Icons**, for people who want the colors without the custom file and folder icons. With it off, eras change colors only and the file icon theme you had before comes back.
+- Removed the **Match Icon Theme to Color Theme** command. Switching era already does this.
+- Fixed: the README banner did not load on the Marketplace page. The packager built image links from the repository root and skipped the `aespa-themes/` folder; the image base URL is now set explicitly.
+- README rewritten around what you do with the extension: a preview of all twelve eras, how to switch, the file icons and the two settings. The sections on how the colors are built and on overriding colors are gone.
+
 ## [0.1.2] - 2026-12-02
 
 - Drama, LEMONADE and Whiplash are retuned. Drama and LEMONADE drop from syntax chroma up to 0.24 to 0.13 or under, with a darker oxblood status bar for Drama and a sherbet-lemon one for LEMONADE in place of full crimson and neon yellow. Whiplash keeps its black and silver chrome but its syntax now spans steel blue, sky, mint and lavender with one warm silver, instead of five neighbouring blues.

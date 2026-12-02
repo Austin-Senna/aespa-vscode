@@ -1,12 +1,22 @@
 # aespa-vscode
 
-VS Code themes for aespa. The extension lives in [`aespa-themes/`](aespa-themes/).
+![aespa Themes](aespa-themes/resources/banner.jpg)
+
+VS Code themes for aespa: twelve eras, each a color theme plus a matching file icon theme, with one command to switch both.
 
 [![Marketplace](https://img.shields.io/visual-studio-marketplace/v/AustinSenna.aespa-themes?label=Marketplace)](https://marketplace.visualstudio.com/items?itemName=AustinSenna.aespa-themes)
 
-Twelve eras. Each is a color theme and a matching file icon theme, generated from a short OKLCH spec per era, with a small runtime that applies both together. See the [extension README](aespa-themes/README.md) for the list and install steps.
+```
+code --install-extension AustinSenna.aespa-themes
+```
+
+Then click the `æ` item in the status bar, or run **aespa: Choose Era** from the Command Palette. See the [extension README](aespa-themes/README.md) for the commands, file icons and settings.
+
+![All twelve eras](aespa-themes/resources/screenshots/eras.jpg)
 
 ## Development
+
+The extension lives in [`aespa-themes/`](aespa-themes/).
 
 ```
 cd aespa-themes
@@ -18,3 +28,7 @@ npx tsx scripts/preview.ts   # mock-window previews in preview/
 ```
 
 Era specs live in `aespa-themes/src/eras/`, the OKLCH derivation in `src/derive.ts`, the icon catalog in `src/icons/catalog.ts`. The build writes `themes/*.json`, `icons/<era>/`, and rewrites `contributes.themes` and `contributes.iconThemes` in `package.json`, so adding an era is one spec file plus one line in `src/eras/index.ts`.
+
+The tests hold every era to contrast floors (WCAG AA and APCA), a chroma ceiling, and a minimum distance between syntax roles. Design notes are in [`docs/superpowers/specs/`](docs/superpowers/specs/).
+
+aespa and all related names and images are the property of SM Entertainment. This is a fan project with no affiliation.
