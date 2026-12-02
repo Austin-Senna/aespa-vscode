@@ -27,7 +27,7 @@ Twelve VS Code themes, one per aespa era. Each era is a color theme plus a match
 
 ## Install
 
-Search for "aespa Themes" in the Extensions view, or:
+Get it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=AustinSenna.aespa-themes), search for "aespa Themes" in the Extensions view, or:
 
 ```
 code --install-extension AustinSenna.aespa-themes

@@ -4,7 +4,9 @@
 
 VS Code themes for aespa: twelve eras, each a color theme plus a matching file icon theme, with one command to switch both.
 
-[![Marketplace](https://img.shields.io/visual-studio-marketplace/v/AustinSenna.aespa-themes?label=Marketplace)](https://marketplace.visualstudio.com/items?itemName=AustinSenna.aespa-themes)
+**[Get it on the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=AustinSenna.aespa-themes)** [![Marketplace version](https://img.shields.io/visual-studio-marketplace/v/AustinSenna.aespa-themes?label=version)](https://marketplace.visualstudio.com/items?itemName=AustinSenna.aespa-themes)
+
+Or install from the terminal:
 
 ```
 code --install-extension AustinSenna.aespa-themes
