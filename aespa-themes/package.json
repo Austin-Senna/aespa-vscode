@@ -1,8 +1,8 @@
 {
   "name": "aespa-themes",
   "displayName": "aespa Themes",
-  "description": "Twelve VS Code color themes, one per aespa era. From Black Mamba's ice-blue arena to LEMONADE's candy light mode.",
-  "version": "0.1.1",
+  "description": "Twelve VS Code color themes with matching file icons, one per aespa era. From Black Mamba's violet dreamscape to LEMONADE's lemon and lime on black.",
+  "version": "0.1.2",
   "publisher": "AustinSenna",
   "repository": {
     "type": "git",

@@ -2,7 +2,7 @@
 
 ![aespa Themes](resources/banner.jpg)
 
-Twelve VS Code eras. Each one is a color theme plus a matching file icon theme, seeded from the era's concept: Black Mamba's violet dreamscape, Savage's chrome ice under a teal sky, Drama's crimson and gold, LEMONADE's neon lemon and lime on black.
+Twelve VS Code eras. Each one is a color theme plus a matching file icon theme, seeded from the era's concept: Black Mamba's violet dreamscape, Savage's chrome ice under a teal sky, Drama's oxblood and gold, LEMONADE's lemon and lime on black.
 
 ## Eras
 
@@ -13,12 +13,12 @@ Twelve VS Code eras. Each one is a color theme plus a matching file icon theme, 
 | aespa · Savage | dark | teal sky, chrome ice, black |
 | aespa · Girls | dark | magenta, cyan, white |
 | aespa · MY WORLD | light | slime green, hot pink, sky, lavender |
-| aespa · Drama | dark | blood red, black, gold |
+| aespa · Drama | dark | oxblood, black, gold |
 | aespa · Armageddon | dark | black, crop-circle green, chrome, hot pink |
-| aespa · Whiplash | dark | black, white, chrome (monochrome) |
+| aespa · Whiplash | dark | black, white, chrome, ice |
 | aespa · Dirty Work | dark | black, bling gold, chrome, safety orange |
 | aespa · Rich Man | dark | cobalt navy, pick-lettering yellow, ice |
-| aespa · LEMONADE | dark | neon lemon, lime, mint, bubblegum |
+| aespa · LEMONADE | dark | lemon, lime, mint, bubblegum |
 | aespa · KISS N TELL | light | pastel pink, lavender, baby blue, chocolate |
 
 ## Install
@@ -46,7 +46,7 @@ Picking an era's color theme switches the icons, and picking an era's icons swit
 
 ## How the colors are built
 
-Each era is a hand-tuned spec in OKLCH: a tinted background, a signature brand color, two UI accents, and a hue, chroma and lightness for every syntax role. The era is loud where it costs nothing: the background tint and the status bar, which is filled with the era's signature color (sky teal for Savage, blood red for Drama, neon lemon for LEMONADE). Syntax stays in a legible lightness band, so variables and punctuation stay foreground and the loudest color is reserved for errors. Whiplash keeps a black-and-white page and cuts its syntax from ice: steel blue, glacier, frost lavender. The test suite checks WCAG AA and APCA floors for every token on every background, and that every workbench key exists in VS Code.
+Each era is a hand-tuned spec in OKLCH: a tinted background, a signature brand color, two UI accents, and a hue, chroma and lightness for every syntax role. The era is loud where it costs nothing: the background tint and the status bar, which is filled with the era's signature color (sky teal for Savage, oxblood for Drama, lemon for LEMONADE). Syntax stays in a legible lightness band, so variables and punctuation stay foreground and the loudest color is reserved for errors. Whiplash keeps a black-and-white page and cuts its syntax from ice: steel blue, sky, mint and lavender, with one warm silver. The test suite checks WCAG AA and APCA floors for every token on every background, a chroma ceiling so no era gets harsh, a minimum distance between syntax roles so they stay easy to tell apart, and that every workbench key exists in VS Code.
 
 ## Tweaking
 

@@ -1,6 +1,6 @@
 # Change Log
 
-## [Unreleased]
+## [0.1.2] - 2026-12-02
 
 - Drama, LEMONADE and Whiplash are retuned. Drama and LEMONADE drop from syntax chroma up to 0.24 to 0.13 or under, with a darker oxblood status bar for Drama and a sherbet-lemon one for LEMONADE in place of full crimson and neon yellow. Whiplash keeps its black and silver chrome but its syntax now spans steel blue, sky, mint and lavender with one warm silver, instead of five neighbouring blues.
 - Every era now stays under a chroma ceiling (0.14 for syntax, 0.15 for the UI accents), and a test enforces it. Girls, Rich Man, MY WORLD and KISS N TELL come down to fit; Girls' status bar drops from `#ff2bd6` to `#d94ab8`.
