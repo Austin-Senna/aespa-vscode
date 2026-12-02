@@ -10,18 +10,21 @@ import { resolve } from "node:path";
 import { GLYPHS as FILES_A } from "../src/icons/glyphs/files-a.js";
 import { GLYPHS as FILES_B } from "../src/icons/glyphs/files-b.js";
 import { GLYPHS as FOLDERS } from "../src/icons/glyphs/folders.js";
+import { glyphFor } from "../src/icons/glyphs/index.js";
 import { GLYPHS as MOTIFS } from "../src/icons/glyphs/motifs.js";
 import type { Glyph } from "../src/icons/glyphs/types.js";
 
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const OUT = resolve(import.meta.dirname, "../preview");
 const which = process.argv[2] ?? "all";
-const sets: Record<string, Glyph[]> = { motifs: MOTIFS, "files-a": FILES_A, "files-b": FILES_B, folders: FOLDERS };
+/** Motifs resolve through the registry so per-item redraws in items/ replace the originals. */
+const sets: Record<string, Glyph[]> = { motifs: MOTIFS.map((g) => glyphFor(g.id) ?? g), "files-a": FILES_A, "files-b": FILES_B, folders: FOLDERS };
 const glyphs = which === "all" ? Object.values(sets).flat() : (sets[which] ?? []);
 
 function svg(g: Glyph, color: string): string {
-  const second = g.d2 ? `<path d="${g.d2}" fill="${color}" opacity="0.45"/>` : "";
-  return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d="${g.d}" fill="${color}"/>${second}</svg>`;
+  const rule = g.fillRule ? ` fill-rule="${g.fillRule}"` : "";
+  const second = g.d2 ? `<path d="${g.d2}" fill="${color}"${rule} opacity="0.45"/>` : "";
+  return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d="${g.d}" fill="${color}"${rule}/>${second}</svg>`;
 }
 
 function cell(g: Glyph, color: string): string {

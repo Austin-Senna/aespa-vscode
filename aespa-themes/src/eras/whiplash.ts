@@ -1,9 +1,9 @@
 import { derive } from "../derive.js";
 
 /**
- * Futuristic runway. The page stays black and white; syntax is cut from ice:
- * steel blue, glacier, frost lavender, all low chroma so it still reads as
- * monochrome from across the room. Keywords keep the bold.
+ * Futuristic runway. The page stays black, white and silver; syntax is mostly
+ * ice (steel blue, sky, mint, lavender) with one warm silver for types, all at
+ * chroma 0.085 or under so the chrome still leads. Keywords keep the bold.
  */
 export const whiplash = derive({
   slug: "whiplash",
@@ -19,14 +19,14 @@ export const whiplash = derive({
   accent2: { h: 245, c: 0.07, l: 0.76 },
   brand: "#c9d6e3",
   hues: {
-    keyword: { h: 230, c: 0.04, l: 0.96 },
-    storage: { h: 248, c: 0.075, l: 0.77 },
-    string: { h: 200, c: 0.06, l: 0.86 },
-    number: { h: 280, c: 0.065, l: 0.81 },
-    function: { h: 220, c: 0.035, l: 0.9 },
-    type: { h: 190, c: 0.065, l: 0.8 },
-    property: { h: 240, c: 0.02, l: 0.82 },
-    regexp: { h: 180, c: 0.07, l: 0.84 },
+    keyword: { h: 215, c: 0.035, l: 0.96 },
+    storage: { h: 257, c: 0.09, l: 0.775 },
+    string: { h: 168, c: 0.075, l: 0.87 },
+    number: { h: 300, c: 0.075, l: 0.81 },
+    function: { h: 222, c: 0.085, l: 0.83 },
+    type: { h: 80, c: 0.045, l: 0.84 },
+    property: { h: 236, c: 0.02, l: 0.82 },
+    regexp: { h: 340, c: 0.05, l: 0.83 },
   },
   style: { boldKeywords: true },
 });

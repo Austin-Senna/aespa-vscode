@@ -1,5 +1,7 @@
 # aespa Themes
 
+![aespa Themes](resources/banner.jpg)
+
 Twelve VS Code eras. Each one is a color theme plus a matching file icon theme, seeded from the era's concept: Black Mamba's violet dreamscape, Savage's chrome ice under a teal sky, Drama's crimson and gold, LEMONADE's neon lemon and lime on black.
 
 ## Eras
@@ -35,7 +37,7 @@ If you pick an era from the normal color theme or file icon theme picker instead
 
 Each era ships its own file icon theme, generated from the same palette as the color theme:
 
-- **Era motif.** The plain file and plain folder carry the era's mark: Black Mamba's snake, Savage's P.O.S portal, Girls' glitch bars, Drama's antlers, Armageddon's supernova, LEMONADE's lemon slice, KISS N TELL's lips, and so on.
+- **Era motif.** The plain file and plain folder carry the era's mark: Black Mamba's snake, Next Level's staircase, Savage's claw marks, Girls' glitched pixel heart, MY WORLD's chili pepper, Drama's clapperboard, Armageddon's crop circle, Whiplash's bolt, Rich Man's guitar pick, LEMONADE's lemon, KISS N TELL's lips, and so on.
 - **æ root folder.** The workspace root wears the `æ` ligature from Cormorant Garamond, in the era's accent.
 - **Era finish.** Chrome eras get a diagonal sheen, candy eras a gloss highlight, Dirty Work hazard stripes, Whiplash stays greyscale.
 - **Drawn glyphs.** About 110 file kinds and 26 folder kinds have hand-drawn marks (braces, gear, flask, padlock, branch, rocket, snake, globe, shield...) that fill the icon box. Languages whose letters are their identity (TS, JS, GO, C++, C#, ...) get a big pixel-font label. Folders are solid color with the mark cut out. Everything is colored by the role that era gives it, so TypeScript changes color from era to era, and only unknown files get the document chip.

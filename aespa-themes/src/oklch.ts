@@ -98,3 +98,18 @@ export function oklch(l: number, c: number, h: number): string {
 export function maxChroma(l: number, h: number): number {
   return hexToOklch(oklchToHex({ l, c: 0.4, h })).c;
 }
+
+/**
+ * Perceptual distance between two colors: Euclidean distance in OKLab.
+ * About 0.02 is a just-noticeable difference on large patches; thin text needs several times that.
+ */
+export function deltaE(a: string, b: string): number {
+  const lab = (hex: string) => {
+    const { l, c, h } = hexToOklch(hex);
+    const r = (h * Math.PI) / 180;
+    return [l, c * Math.cos(r), c * Math.sin(r)] as const;
+  };
+  const x = lab(a);
+  const y = lab(b);
+  return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+}
