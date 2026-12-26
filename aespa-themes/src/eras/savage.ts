@@ -12,7 +12,7 @@ export const savage = derive({
   bg: { h: 252, c: 0.036, l: 0.19 },
   mood: "normal",
   accent: { h: 244, c: 0.037 },
-  accent2: { h: 252, c: 0.06 },
+  accent2: { h: 252, c: 0.1, l: 0.74 },
   brand: "#28425f",
   hues: {
     keyword: { h: 202, c: 0.085, l: 0.93 },

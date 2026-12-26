@@ -16,6 +16,7 @@ const ACCENT_CHROMA = 0.15;
  */
 const ROLE_DISTANCE = 0.07;
 const PROPERTY_DISTANCE = 0.04;
+const ACCENT_DISTANCE = 0.04;
 const CORE_ROLES = ["keyword", "storage", "string", "number", "function", "type", "variable", "comment"] as const;
 
 describe.each(eras.map((era) => [era.slug, era] as const))("%s palette", (_slug, era) => {
@@ -106,6 +107,11 @@ describe.each(eras.map((era) => [era.slug, era] as const))("%s palette", (_slug,
     }
     expect(hexToOklch(era.accent).c, "accent").toBeLessThanOrEqual(ACCENT_CHROMA + 0.002);
     expect(hexToOklch(era.accent2).c, "accent2").toBeLessThanOrEqual(ACCENT_CHROMA + 0.002);
+  });
+
+  it("keeps the two accents distinguishable", () => {
+    // They tell the primary cursor from secondary cursors and the first two Git graph lanes apart.
+    expect(deltaE(era.accent, era.accent2)).toBeGreaterThanOrEqual(ACCENT_DISTANCE);
   });
 
   it("keeps syntax roles far enough apart to tell them apart", () => {

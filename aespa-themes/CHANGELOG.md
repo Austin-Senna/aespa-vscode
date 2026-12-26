@@ -9,7 +9,9 @@
   - MY WORLD: a cream page with navy accents and a navy status bar in place of slime green and hot pink.
   - Drama: a midnight-navy page with a bright crimson status bar in place of crimson-black and oxblood.
   - Armageddon: a pale mint-chrome status bar and accents in place of crop-circle green.
-- Next Level, Whiplash, Dirty Work, Rich Man, LEMONADE and KISS N TELL are unchanged.
+- Next Level, Whiplash, Dirty Work, Rich Man, LEMONADE and KISS N TELL keep their palettes.
+- Fixed: with no folder open, hovering a status bar item could make its text unreadable (same color as the bar in Next Level, Whiplash and LEMONADE, white on cream in MY WORLD). The empty-window status bar now uses the era's status bar color in every era.
+- Fixed: Savage and Armageddon's two accents were too close to tell the primary cursor from secondary cursors, or the first two Git graph lanes, apart. Savage's second accent is a deeper steel blue and Armageddon's is mint.
 
 ## [0.1.3] - 2026-12-02
 

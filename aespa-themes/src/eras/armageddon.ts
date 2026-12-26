@@ -15,7 +15,7 @@ export const armageddon = derive({
   bg: { h: 215, c: 0.004, l: 0.19 },
   mood: "normal",
   accent: { h: 215, c: 0.01, l: 0.92 },
-  accent2: { h: 215, c: 0.01, l: 0.92 },
+  accent2: { h: 165, c: 0.07, l: 0.86 },
   brand: "#cfe6da",
   hues: {
     keyword: { h: 135, c: 0.135, l: 0.84 },
