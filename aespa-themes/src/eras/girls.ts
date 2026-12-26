@@ -1,19 +1,19 @@
 import { derive } from "../derive.js";
 
-/** Glitch, digital landscapes, neon magenta against cyan. */
+/** The fansite's Girls: a charcoal page so the glitch colours carry it, cyan accents and a full-strength magenta status bar. */
 export const girls = derive({
   slug: "girls",
   label: "aespa · Girls",
   title: "Girls",
   year: 2022,
   type: "dark",
-  finish: "chrome",
-  seed: { a: "#FF2BD6", b: "#22E1FF", glow: "#FFFFFF" },
-  bg: { h: 300, c: 0.045, l: 0.19 },
+  finish: "matte",
+  seed: { a: "#17181D", b: "#22E1FF", glow: "#FF2BD6" },
+  bg: { h: 277, c: 0.006, l: 0.19 },
   mood: "normal",
-  accent: "#22e1ff",
-  accent2: { h: 335, c: 0.15, l: 0.76 },
-  brand: "#d94ab8",
+  accent: { h: 212, c: 0.142 },
+  accent2: { h: 338, c: 0.15 },
+  brand: "#ff2bd6",
   hues: {
     keyword: { h: 335, c: 0.14, l: 0.79 },
     storage: { h: 210, c: 0.13, l: 0.83 },

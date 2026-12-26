@@ -1,6 +1,6 @@
 import { derive } from "../derive.js";
 
-/** Chrome ice crystals arching over a teal-blue sky and a black reflecting sea. */
+/** The fansite's Savage: liquid chrome over steel blue. A navy page and status bar, pale ice accents and chrome-ice syntax. */
 export const savage = derive({
   slug: "savage",
   label: "aespa · Savage",
@@ -8,12 +8,12 @@ export const savage = derive({
   year: 2021,
   type: "dark",
   finish: "chrome",
-  seed: { a: "#3E6E86", b: "#C9DCEB", glow: "#0E1A1F" },
-  bg: { h: 226, c: 0.07, l: 0.215 },
+  seed: { a: "#28425F", b: "#BFD6EA", glow: "#FFFFFF" },
+  bg: { h: 252, c: 0.036, l: 0.19 },
   mood: "normal",
-  accent: { h: 228, c: 0.06, l: 0.88 },
-  accent2: { h: 220, c: 0.12, l: 0.74 },
-  brand: "#3f93c4",
+  accent: { h: 244, c: 0.037 },
+  accent2: { h: 252, c: 0.1, l: 0.74 },
+  brand: "#28425f",
   hues: {
     keyword: { h: 202, c: 0.085, l: 0.93 },
     storage: { h: 225, c: 0.13, l: 0.8 },

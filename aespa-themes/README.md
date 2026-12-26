@@ -12,13 +12,13 @@ Twelve VS Code themes, one per aespa era. Each era is a color theme plus a match
 
 | Era | Base | Colors |
 | --- | --- | --- |
-| Black Mamba | dark | violet dusk, periwinkle, pink coral, rose gold |
+| Black Mamba | dark | deep violet night, electric violet, mint glow, rose gold |
 | Next Level | dark | sand, teal, chrome |
-| Savage | dark | teal sky, chrome ice, black |
-| Girls | dark | magenta, cyan, white |
-| MY WORLD | light | slime green, hot pink, sky, lavender |
-| Drama | dark | oxblood, black, gold |
-| Armageddon | dark | black, crop-circle green, chrome, hot pink |
+| Savage | dark | steel navy, chrome ice, white |
+| Girls | dark | charcoal, cyan, neon magenta |
+| MY WORLD | light | varsity cream, navy, green, pink |
+| Drama | dark | midnight navy, crimson, gold |
+| Armageddon | dark | black, mint chrome, crop-circle green, hot pink |
 | Whiplash | dark | black, white, chrome, ice |
 | Dirty Work | dark | black, bling gold, chrome, safety orange |
 | Rich Man | dark | cobalt navy, pick-lettering yellow, ice |

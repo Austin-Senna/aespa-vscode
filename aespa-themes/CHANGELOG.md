@@ -1,5 +1,18 @@
 # Change Log
 
+## [Unreleased]
+
+- Six eras now take their page, accents and status bar from the aespa fansite's era colors. Syntax colors are unchanged apart from three Armageddon tones nudged to stay distinct from plain text.
+  - Black Mamba: a deeper violet page, an electric violet status bar and a mint second accent.
+  - Savage: a steel-navy page and status bar in place of teal and sky blue.
+  - Girls: a charcoal page in place of plum, and the status bar back at full neon magenta.
+  - MY WORLD: a cream page with navy accents and a navy status bar in place of slime green and hot pink.
+  - Drama: a midnight-navy page with a bright crimson status bar in place of crimson-black and oxblood.
+  - Armageddon: a pale mint-chrome status bar and accents in place of crop-circle green.
+- Next Level, Whiplash, Dirty Work, Rich Man, LEMONADE and KISS N TELL keep their palettes.
+- Fixed: with no folder open, hovering a status bar item could make its text unreadable (same color as the bar in Next Level, Whiplash and LEMONADE, white on cream in MY WORLD). The empty-window status bar now uses the era's status bar color in every era.
+- Fixed: Savage and Armageddon's two accents were too close to tell the primary cursor from secondary cursors, or the first two Git graph lanes, apart. Savage's second accent is a deeper steel blue and Armageddon's is mint.
+
 ## [0.1.3] - 2026-12-02
 
 - New setting `aespa.fileIcons` and command **aespa: Toggle File Icons**, for people who want the colors without the custom file and folder icons. With it off, eras change colors only and the file icon theme you had before comes back.

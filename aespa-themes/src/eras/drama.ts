@@ -1,8 +1,8 @@
 import { derive } from "../derive.js";
 
 /**
- * Femme fatale cinema. A near-black stage with a crimson cast; crimson is spent on
- * keywords and the cursor, gold on calls, and the rest sits in cream, rose and mauve.
+ * The fansite's Drama: searchlights over a midnight-navy stage. Crimson is the accent
+ * and the status bar, gold comes second, and syntax sits in cream, rose and mauve.
  */
 export const drama = derive({
   slug: "drama",
@@ -11,12 +11,12 @@ export const drama = derive({
   year: 2023,
   type: "dark",
   finish: "matte",
-  seed: { a: "#B3121B", b: "#0B0B10", glow: "#D4AF37" },
-  bg: { h: 18, c: 0.022, l: 0.165 },
+  seed: { a: "#0A1424", b: "#D3222B", glow: "#FFD58A" },
+  bg: { h: 259, c: 0.022, l: 0.19 },
   mood: "normal",
-  accent: { h: 22, c: 0.13, l: 0.7 },
-  accent2: "#d4af37",
-  brand: "#7d1a22",
+  accent: { h: 25, c: 0.15 },
+  accent2: { h: 81, c: 0.104 },
+  brand: "#d3222b",
   hues: {
     keyword: { h: 33, c: 0.125, l: 0.78 },
     storage: { h: 359, c: 0.08, l: 0.79 },

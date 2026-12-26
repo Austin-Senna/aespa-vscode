@@ -55,6 +55,14 @@ describe.each(eras.map((era) => [era.slug, era] as const))("%s theme", (_slug, e
     expect(contrast(theme.colors["statusBarItem.remoteForeground"], theme.colors["statusBarItem.remoteBackground"])).toBeGreaterThanOrEqual(4.5);
   });
 
+  it("keeps status bar item text legible when no folder is open", () => {
+    // Hover and prominent item colors apply in every status bar state, so they must also read on the no-folder fill.
+    const noFolder = theme.colors["statusBar.noFolderBackground"];
+    for (const key of ["statusBar.noFolderForeground", "statusBarItem.hoverForeground", "statusBarItem.prominentForeground", "statusBarItem.prominentHoverForeground"]) {
+      expect(contrast(theme.colors[key], noFolder), key).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it("matches the committed theme file", () => {
     const path = resolve(ROOT, "themes", themeFileName(era));
     const onDisk = JSON.parse(readFileSync(path, "utf8"));

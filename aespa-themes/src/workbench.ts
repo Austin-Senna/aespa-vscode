@@ -431,9 +431,10 @@ export function workbenchColors(era: EraPalette): WorkbenchColors {
     "statusBar.debuggingBackground": status.warning,
     "statusBar.debuggingForeground": readableOn(status.warning, [bg.crust, "#ffffff"]),
     "statusBar.debuggingBorder": status.warning,
-    "statusBar.noFolderBackground": bg.crust,
-    "statusBar.noFolderForeground": fg.subtext,
-    "statusBar.noFolderBorder": border,
+    // Item colors (hover, prominent) have no no-folder variants, so the empty-window bar keeps the brand fill they are picked for.
+    "statusBar.noFolderBackground": brand,
+    "statusBar.noFolderForeground": onBrand,
+    "statusBar.noFolderBorder": brand,
     "statusBarItem.activeBackground": alpha(onBrand, 0.2),
     "statusBarItem.hoverBackground": alpha(onBrand, 0.12),
     "statusBarItem.hoverForeground": onBrand,

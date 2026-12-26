@@ -1,6 +1,6 @@
 import { derive } from "../derive.js";
 
-/** The dreamscape: violet dusk, periwinkle rocks, pink coral, rose-gold sequins, fairy lights. */
+/** The fansite's Black Mamba: a deep violet night, an electric violet status bar and a mint glow, with the dreamscape's orchid, gold and rose-gold syntax. */
 export const blackMamba = derive({
   slug: "black-mamba",
   label: "aespa · Black Mamba",
@@ -8,12 +8,12 @@ export const blackMamba = derive({
   year: 2020,
   type: "dark",
   finish: "chrome",
-  seed: { a: "#5B4BB0", b: "#F29AD6", glow: "#F2C98A" },
-  bg: { h: 285, c: 0.07, l: 0.2 },
-  mood: "vivid",
-  accent: { h: 345, c: 0.14, l: 0.8 },
-  accent2: { h: 278, c: 0.12, l: 0.76 },
-  brand: "#7f72d4",
+  seed: { a: "#14082E", b: "#7B2FD0", glow: "#7CFFB0" },
+  bg: { h: 292, c: 0.043, l: 0.19 },
+  mood: "normal",
+  accent: { h: 299, c: 0.15 },
+  accent2: { h: 155, c: 0.15 },
+  brand: "#7b2fd0",
   hues: {
     keyword: { h: 344, c: 0.14, l: 0.8 },
     storage: { h: 290, c: 0.12, l: 0.78 },
