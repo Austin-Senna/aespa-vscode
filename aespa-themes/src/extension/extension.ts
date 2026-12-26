@@ -1,11 +1,9 @@
 /**
  * Runtime: a status bar item and commands that apply an era's color theme
  * and icon theme together, plus optional two-way sync when either one changes.
- * The optional stage view lives in stage.ts.
  */
 import * as vscode from "vscode";
-import { ERA_THEMES, eraForColorTheme, eraForIconTheme, iconThemeAfterToggle, randomEra, repairedColorTheme, stageText, statusText, stepEra, syncTarget, type EraThemeIds, type ThemeSetting } from "./eras.js";
-import { registerStage } from "./stage.js";
+import { ERA_THEMES, eraForColorTheme, eraForIconTheme, iconThemeAfterToggle, randomEra, repairedColorTheme, stepEra, syncTarget, type EraThemeIds, type ThemeSetting } from "./eras.js";
 
 const COLOR_THEME = "workbench.colorTheme";
 const ICON_THEME = "workbench.iconTheme";
@@ -115,35 +113,19 @@ export function activate(context: vscode.ExtensionContext): void {
   status.name = "aespa era";
   status.command = "aespa.chooseEra";
 
-  const stage = registerStage(context);
-  const stageButton = vscode.window.createStatusBarItem("aespa.stage", vscode.StatusBarAlignment.Right, 9);
-  stageButton.name = "aespa stage";
-  stageButton.command = "aespa.showStage";
-  stageButton.tooltip = "Show the stage";
-
   const refreshStatus = () => {
     if (!config().get<boolean>("aespa.statusBar", true)) {
       status.hide();
-      stageButton.hide();
       return;
     }
     const era = eraForColorTheme(currentColorTheme());
-    status.text = statusText(era);
+    status.text = era ? `æ ${era.label.replace(/^aespa · /, "")}` : "æ aespa";
     status.tooltip = era ? `${era.label} (${era.year}). Click to switch era.` : "Pick an aespa era";
     status.show();
-    const level = stage.level();
-    if (level === undefined) {
-      stageButton.hide();
-    } else {
-      stageButton.text = stageText(level);
-      stageButton.show();
-    }
   };
 
   context.subscriptions.push(
     status,
-    stageButton,
-    stage.onDidChange(refreshStatus),
     vscode.commands.registerCommand("aespa.chooseEra", () => chooseEra(state)),
     vscode.commands.registerCommand("aespa.nextEra", () => applyEra(state, stepEra(currentColorTheme(), 1))),
     vscode.commands.registerCommand("aespa.previousEra", () => applyEra(state, stepEra(currentColorTheme(), -1))),

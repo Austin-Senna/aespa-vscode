@@ -39,21 +39,6 @@ export function eraForIconTheme(id: string | undefined): EraThemeIds | undefined
   return ERA_THEMES.find((e) => e.iconTheme === id);
 }
 
-/** An era's label without the group's name in front. */
-export function eraTitle(era: EraThemeIds): string {
-  return era.label.replace(/^aespa · /, "");
-}
-
-/** The status bar item that switches era. */
-export function statusText(era: EraThemeIds | undefined): string {
-  return `æ ${era ? eraTitle(era) : "aespa"}`;
-}
-
-/** The status bar button that opens the stage. Uses codicon syntax. */
-export function stageText(level: number): string {
-  return `$(sparkle) LV ${level}`;
-}
-
 export type ThemeSetting = "color" | "icon";
 
 /**

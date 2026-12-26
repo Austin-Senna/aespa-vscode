@@ -1,0 +1,12 @@
+.vscode/**
+.gitignore
+src/**
+scripts/**
+test/**
+node_modules/**
+tsconfig.json
+vitest.config.ts
+**/*.ts
+*.vsix
+resources/screenshots/**
+media/stage/sprites.json

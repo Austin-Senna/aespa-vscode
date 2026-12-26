@@ -1,8 +1,8 @@
 {
   "name": "aespa-themes",
   "displayName": "aespa Themes",
-  "description": "Twelve color themes with matching file icons, one per aespa era, plus an optional stage where a pixel Karina, Giselle, Winter or Ningning sings while you code.",
-  "version": "0.2.0",
+  "description": "Twelve VS Code color themes with matching file icons, one per aespa era. From Black Mamba's violet dreamscape to LEMONADE's lemon and lime on black.",
+  "version": "0.1.4",
   "publisher": "AustinSenna",
   "repository": {
     "type": "git",
@@ -32,15 +32,10 @@
     "light",
     "kpop",
     "winter",
-    "karina",
-    "giselle",
-    "ningning",
-    "pixel art",
-    "coding buddy",
-    "pet"
+    "karina"
   ],
   "engines": {
-    "vscode": "^1.107.0"
+    "vscode": "^1.80.0"
   },
   "categories": [
     "Themes",
@@ -213,21 +208,6 @@
         "command": "aespa.toggleFileIcons",
         "title": "Toggle File Icons",
         "category": "aespa"
-      },
-      {
-        "command": "aespa.showStage",
-        "title": "Show Stage",
-        "category": "aespa"
-      },
-      {
-        "command": "aespa.toggleStage",
-        "title": "Toggle Stage",
-        "category": "aespa"
-      },
-      {
-        "command": "aespa.resetStageProgress",
-        "title": "Reset Stage Progress",
-        "category": "aespa"
       }
     ],
     "configuration": {
@@ -246,55 +226,28 @@
         "aespa.statusBar": {
           "type": "boolean",
           "default": true,
-          "description": "Show the current era in the status bar, and a level button that opens the stage while the stage is on."
-        },
-        "aespa.stage": {
-          "type": "boolean",
-          "default": false,
-          "description": "Show the stage in the secondary side bar: the active era's backdrop with its crew, who sing while you type, cheer when you save and doze off when you stop. While this is on, coding earns streams for your level, gifts and photocards, even with the view hidden; all of it stays on this machine. While it is off, nothing listens to your editor."
+          "description": "Show the current era in the status bar."
         }
       }
-    },
-    "viewsContainers": {
-      "secondarySidebar": [
-        {
-          "id": "aespa",
-          "title": "aespa",
-          "icon": "resources/stage.svg"
-        }
-      ]
-    },
-    "views": {
-      "aespa": [
-        {
-          "type": "webview",
-          "id": "aespa.stageView",
-          "name": "Stage",
-          "when": "config.aespa.stage"
-        }
-      ]
     }
   },
   "scripts": {
-    "build": "tsx scripts/glyph-barrel.ts && node scripts/stage-sprites.cjs && tsx src/build.ts",
-    "bundle": "npm run bundle:extension && npm run bundle:stage",
-    "check-types": "tsc --noEmit && tsc --noEmit -p src/stage/view",
+    "build": "tsx scripts/glyph-barrel.ts && tsx src/build.ts",
+    "bundle": "esbuild src/extension/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.cjs --minify",
+    "check-types": "tsc --noEmit",
     "test": "npm run build && vitest run",
     "update-keys": "tsx scripts/update-keys.ts",
     "vscode:prepublish": "npm run build && npm run bundle",
     "package": "vsce package",
     "glyphs:barrel": "tsx scripts/glyph-barrel.ts",
     "glyphs:check": "tsx scripts/glyph-check.ts",
-    "glyphs:import": "tsx scripts/import-icon.ts",
-    "bundle:extension": "esbuild src/extension/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.cjs --minify",
-    "bundle:stage": "esbuild src/stage/view/main.ts --bundle --platform=browser --format=iife --target=es2022 --outfile=dist/stage.js --minify",
-    "stage:sprites": "node scripts/stage-sprites.cjs"
+    "glyphs:import": "tsx scripts/import-icon.ts"
   },
   "devDependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
     "@types/node": "22.x",
     "@types/opentype.js": "^1.3.10",
-    "@types/vscode": "1.107.0",
+    "@types/vscode": "1.80.0",
     "@vscode/vsce": "^3.6.0",
     "esbuild": "^0.27.7",
     "opentype.js": "^1.3.4",

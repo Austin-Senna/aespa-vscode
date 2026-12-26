@@ -11,6 +11,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src", "scripts", "test"],
-  "exclude": ["src/stage/view"]
+  "include": ["src", "scripts", "test"]
 }
