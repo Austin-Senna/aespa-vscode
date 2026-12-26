@@ -4,7 +4,7 @@
  * The optional stage view lives in stage.ts.
  */
 import * as vscode from "vscode";
-import { ERA_THEMES, eraForColorTheme, eraForIconTheme, iconThemeAfterToggle, randomEra, repairedColorTheme, statusText, stepEra, syncTarget, type EraThemeIds, type ThemeSetting } from "./eras.js";
+import { ERA_THEMES, eraForColorTheme, eraForIconTheme, iconThemeAfterToggle, randomEra, repairedColorTheme, stageText, statusText, stepEra, syncTarget, type EraThemeIds, type ThemeSetting } from "./eras.js";
 import { registerStage } from "./stage.js";
 
 const COLOR_THEME = "workbench.colorTheme";
@@ -116,20 +116,33 @@ export function activate(context: vscode.ExtensionContext): void {
   status.command = "aespa.chooseEra";
 
   const stage = registerStage(context);
+  const stageButton = vscode.window.createStatusBarItem("aespa.stage", vscode.StatusBarAlignment.Right, 9);
+  stageButton.name = "aespa stage";
+  stageButton.command = "aespa.showStage";
+  stageButton.tooltip = "Show the stage";
 
   const refreshStatus = () => {
     if (!config().get<boolean>("aespa.statusBar", true)) {
       status.hide();
+      stageButton.hide();
       return;
     }
     const era = eraForColorTheme(currentColorTheme());
-    status.text = statusText(era, stage.level());
+    status.text = statusText(era);
     status.tooltip = era ? `${era.label} (${era.year}). Click to switch era.` : "Pick an aespa era";
     status.show();
+    const level = stage.level();
+    if (level === undefined) {
+      stageButton.hide();
+    } else {
+      stageButton.text = stageText(level);
+      stageButton.show();
+    }
   };
 
   context.subscriptions.push(
     status,
+    stageButton,
     stage.onDidChange(refreshStatus),
     vscode.commands.registerCommand("aespa.chooseEra", () => chooseEra(state)),
     vscode.commands.registerCommand("aespa.nextEra", () => applyEra(state, stepEra(currentColorTheme(), 1))),

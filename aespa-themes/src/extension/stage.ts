@@ -1,5 +1,5 @@
 /**
- * The stage: a side bar view with the active era's backdrop and one of its crew,
+ * The stage: a secondary side bar view with the active era's backdrop and one of its crew,
  * who sings while you type and cheers when you save. Off unless `aespa.stage` is on.
  * While it is on, coding earns streams even with the view hidden, though there is no page then.
  * While it is off, nothing listens to the editor.
@@ -100,11 +100,19 @@ function resolveStage(context: vscode.ExtensionContext, view: vscode.WebviewView
   });
 }
 
+/** Open the stage, turning it on first if it is off. */
+async function showStage(): Promise<void> {
+  if (!config().get<boolean>(STAGE, false)) {
+    await config().update(STAGE, true, vscode.ConfigurationTarget.Global);
+  }
+  await vscode.commands.executeCommand(`${STAGE_VIEW}.focus`);
+}
+
 async function toggleStage(): Promise<void> {
-  const on = !config().get<boolean>(STAGE, false);
-  await config().update(STAGE, on, vscode.ConfigurationTarget.Global);
-  if (on) {
-    await vscode.commands.executeCommand(`${STAGE_VIEW}.focus`);
+  if (config().get<boolean>(STAGE, false)) {
+    await config().update(STAGE, false, vscode.ConfigurationTarget.Global);
+  } else {
+    await showStage();
   }
 }
 
@@ -136,6 +144,7 @@ export function registerStage(context: vscode.ExtensionContext): StageStatus {
     changed,
     progress.onDidChange(() => changed.fire()),
     vscode.window.registerWebviewViewProvider(STAGE_VIEW, { resolveWebviewView: (view) => resolveStage(context, view, progress) }),
+    vscode.commands.registerCommand("aespa.showStage", showStage),
     vscode.commands.registerCommand("aespa.toggleStage", toggleStage),
     vscode.commands.registerCommand("aespa.resetStageProgress", () => resetProgress(progress)),
     vscode.workspace.onDidChangeConfiguration((e) => {

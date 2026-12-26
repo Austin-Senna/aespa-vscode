@@ -2,7 +2,7 @@
 
 ![aespa Themes](aespa-themes/resources/banner.jpg)
 
-VS Code themes for aespa: twelve eras, each a color theme plus a matching file icon theme, with one command to switch both.
+VS Code themes for aespa: twelve eras, each a color theme plus a matching file icon theme, with one command to switch both. An optional stage puts a pixel Karina, Giselle, Winter or Ningning beside your editor, singing while you code.
 
 **[Get it on the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=AustinSenna.aespa-themes)** [![Marketplace version](https://img.shields.io/visual-studio-marketplace/v/AustinSenna.aespa-themes?label=version)](https://marketplace.visualstudio.com/items?itemName=AustinSenna.aespa-themes)
 
@@ -15,6 +15,8 @@ code --install-extension AustinSenna.aespa-themes
 Then click the `æ` item in the status bar, or run **aespa: Choose Era** from the Command Palette. See the [extension README](aespa-themes/README.md) for the commands, file icons and settings.
 
 ![All twelve eras](aespa-themes/resources/screenshots/eras.jpg)
+
+![The stage beside the editor](aespa-themes/resources/screenshots/stage.jpg)
 
 ## Development
 

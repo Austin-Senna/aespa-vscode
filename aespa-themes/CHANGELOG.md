@@ -1,10 +1,11 @@
 # Change Log
 
-## [Unreleased]
+## [0.2.0] - 2026-12-26
 
-- New, off by default: the stage, a side bar view with the active era's backdrop and one member in that era's outfit, who sings while you type, cheers on a save or a clean task run, and falls asleep when you stop. Pick the member with the buttons under her, and change era from the arrows beside its name. Click her and she cheers. She scales with the view, under stage lights and her own emblem. Turn it on with **aespa: Toggle Stage** or `aespa.stage`.
+- Requires VS Code 1.107 or later (was 1.80), for the secondary side bar.
+- New, off by default: the stage, a view in the secondary side bar (on the right by default, so the Explorer stays where it is) with the active era's backdrop and one member in that era's outfit, who sings while you type, cheers on a save or a clean task run, and falls asleep when you stop. Pick the member with the buttons under her, and change era from the arrows beside its name. Click her and she cheers. She scales with the view, under stage lights and her own emblem. Turn it on with **aespa: Toggle Stage** or `aespa.stage`.
 - The stage grows as you code:
-  - Coding minutes, saves and clean task runs earn streams, which raise a level (LV) shown under the member picker and in the status bar. Each level brings two more fans with lightsticks, without limit, and the crowd follows her mood.
+  - Coding minutes, saves and clean task runs earn streams, which raise a level (LV) shown under the member picker and on a status bar button that opens the stage. Each level brings two more fans with lightsticks, without limit, and the crowd follows her mood.
   - Spend streams on seven gifts, which go up to her and then to her shelf. Each member keeps her own shelf, and fan letters pile up.
   - Collect 144 photocards, three per member per era, by coding with her on stage. They come in matte, foil and holographic, and the **Cards** button opens the binder, with a bar towards each next star.
   - While the stage is on, this counts even with its view hidden, in the focused window only. While it is off, nothing listens to your editor. **aespa: Reset Stage Progress** starts it over.

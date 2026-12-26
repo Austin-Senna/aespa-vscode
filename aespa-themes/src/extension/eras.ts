@@ -44,9 +44,14 @@ export function eraTitle(era: EraThemeIds): string {
   return era.label.replace(/^aespa · /, "");
 }
 
-/** The status bar item: the era, and the level while the stage is on. */
-export function statusText(era: EraThemeIds | undefined, level: number | undefined): string {
-  return `æ ${era ? eraTitle(era) : "aespa"}${level === undefined ? "" : ` · LV ${level}`}`;
+/** The status bar item that switches era. */
+export function statusText(era: EraThemeIds | undefined): string {
+  return `æ ${era ? eraTitle(era) : "aespa"}`;
+}
+
+/** The status bar button that opens the stage. Uses codicon syntax. */
+export function stageText(level: number): string {
+  return `$(sparkle) LV ${level}`;
 }
 
 export type ThemeSetting = "color" | "icon";

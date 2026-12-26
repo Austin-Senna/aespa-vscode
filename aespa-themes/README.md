@@ -2,7 +2,12 @@
 
 ![aespa Themes](resources/banner.jpg)
 
-Twelve VS Code themes, one per aespa era. Each era is a color theme plus a matching file icon theme, and one command switches both.
+Twelve VS Code themes, one per aespa era, and a stage where the members keep you company while you code.
+
+- **Themes.** Each era is a color theme plus a matching file icon theme, and one command switches both.
+- **Stage.** An optional view beside your editor with a pixel Karina, Giselle, Winter or Ningning in the era's outfit. She sings while you type and cheers when you save. Coding earns fans, gifts and photocards. [More below](#stage).
+
+![The stage beside the editor in Black Mamba](resources/screenshots/stage.jpg)
 
 ## The eras
 
@@ -43,7 +48,8 @@ Click the `æ` item in the status bar, or open the Command Palette and run one o
 | **aespa: Next Era** / **Previous Era** | Step through the eras in release order |
 | **aespa: Random Era** | Jump to a different era at random |
 | **aespa: Toggle File Icons** | Turn the era file and folder icons off or back on |
-| **aespa: Toggle Stage** | Show or hide the stage in the side bar |
+| **aespa: Show Stage** | Open the stage in the secondary side bar, turning it on if needed |
+| **aespa: Toggle Stage** | Turn the stage on or off |
 | **aespa: Reset Stage Progress** | Start your level, gifts and photocards over, after asking |
 
 Switching era sets the color theme and the file icon theme together. The normal **Color Theme** and **File Icon Theme** pickers work too: pick an era in one and the other follows.
@@ -62,9 +68,11 @@ Prefer your own icons? Run **aespa: Toggle File Icons** or set `"aespa.fileIcons
 
 ## Stage
 
-An optional side bar view: the active era's backdrop with one member in front, in that era's outfit. She sings while you type, cheers when you save or a task finishes cleanly, and dozes off after three minutes without an edit. Click her and she cheers with you. She grows with the space the view gives her. The buttons under her switch to another member, and each has her own emblem in the lights: a heart for Karina, a crescent moon for Giselle, a star for Winter and a butterfly for Ningning. The arrows beside the era name step to the previous or next era, and the name itself opens the list of eras; the stage also follows the era when you change theme any other way.
+An optional view in the secondary side bar (the one on the right by default), so it never takes the Explorer's place: the active era's backdrop with one member in front, in that era's outfit. She sings while you type, cheers when you save or a task finishes cleanly, and dozes off after three minutes without an edit. Click her and she cheers with you. She grows with the space the view gives her. The buttons under her switch to another member, and each has her own emblem in the lights: a heart for Karina, a crescent moon for Giselle, a star for Winter and a butterfly for Ningning. The arrows beside the era name step to the previous or next era, and the name itself opens the list of eras; the stage also follows the era when you change theme any other way.
 
-Run **aespa: Toggle Stage** or set `"aespa.stage": true` to turn it on. It is off by default.
+![The stage in six eras](resources/screenshots/stage-eras.jpg)
+
+Run **aespa: Show Stage** or set `"aespa.stage": true` to turn it on. It is off by default. Once it is on, the **LV** button in the status bar opens it.
 
 ### Level and fans
 
@@ -95,8 +103,8 @@ While the stage is on, it counts edits, saves and finished tasks on your machine
 | --- | --- | --- |
 | `aespa.fileIcons` | `true` | Use each era's file and folder icons. Turn off to keep your own file icon theme. |
 | `aespa.syncIconTheme` | `true` | Keep the color theme and file icon theme on the same era. Turn off to mix and match. |
-| `aespa.statusBar` | `true` | Show the current era in the status bar, with your level while the stage is on. |
-| `aespa.stage` | `false` | Show the stage in the side bar and earn streams from coding. |
+| `aespa.statusBar` | `true` | Show the current era in the status bar, and a level button that opens the stage while it is on. |
+| `aespa.stage` | `false` | Show the stage in the secondary side bar and earn streams from coding. |
 
 ## Credits
 

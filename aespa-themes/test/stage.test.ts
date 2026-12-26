@@ -470,9 +470,10 @@ describe("stage contributions", () => {
     expect(contributes.views.aespa).toEqual([{ type: "webview", id: "aespa.stageView", name: "Stage", when: "config.aespa.stage" }]);
   });
 
-  it("has toggle and reset commands and a container icon that exists", () => {
-    expect(contributes.commands.map((c) => c.command)).toEqual(expect.arrayContaining(["aespa.toggleStage", "aespa.resetStageProgress"]));
-    const [container] = contributes.viewsContainers.activitybar;
+  it("has show, toggle and reset commands, and sits in the secondary side bar so it never takes the Explorer's place", () => {
+    expect(contributes.commands.map((c) => c.command)).toEqual(expect.arrayContaining(["aespa.showStage", "aespa.toggleStage", "aespa.resetStageProgress"]));
+    expect(Object.keys(contributes.viewsContainers)).toEqual(["secondarySidebar"]);
+    const [container] = contributes.viewsContainers.secondarySidebar;
     expect(container.id).toBe("aespa");
     expect(existsSync(resolve(ROOT, container.icon))).toBe(true);
   });
