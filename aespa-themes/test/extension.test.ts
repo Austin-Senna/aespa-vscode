@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { themeContributions, iconThemeContributions } from "../src/build.js";
-import { ERA_THEMES, eraForColorTheme, eraForIconTheme, iconThemeAfterToggle, randomEra, repairedColorTheme, stepEra, syncTarget } from "../src/extension/eras.js";
+import { ERA_THEMES, eraForColorTheme, eraForIconTheme, iconThemeAfterToggle, randomEra, repairedColorTheme, statusText, stepEra, syncTarget } from "../src/extension/eras.js";
 
 describe("era helpers", () => {
   it("knows all twelve eras with distinct ids", () => {
@@ -47,6 +47,14 @@ describe("era helpers", () => {
     // A matched pair is a fixed point, so each write's echo is a no-op and the listeners cannot loop.
     expect(syncTarget("color", "aespa-savage", "aespa-savage-icons")).toBeUndefined();
     expect(syncTarget("icon", "aespa-savage", "aespa-savage-icons")).toBeUndefined();
+  });
+
+  it("shows the level in the status bar only when there is one", () => {
+    const era = eraForColorTheme("aespa-dirty-work");
+    expect(statusText(era, undefined)).toBe("æ Dirty Work");
+    expect(statusText(era, 6)).toBe("æ Dirty Work · LV 6");
+    expect(statusText(undefined, undefined)).toBe("æ aespa");
+    expect(statusText(undefined, 1)).toBe("æ aespa · LV 1");
   });
 
   it("steps through eras in order and wraps", () => {

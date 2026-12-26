@@ -1,9 +1,11 @@
 /**
  * Runtime: a status bar item and commands that apply an era's color theme
  * and icon theme together, plus optional two-way sync when either one changes.
+ * The optional stage view lives in stage.ts.
  */
 import * as vscode from "vscode";
-import { ERA_THEMES, eraForColorTheme, eraForIconTheme, iconThemeAfterToggle, randomEra, repairedColorTheme, stepEra, syncTarget, type EraThemeIds, type ThemeSetting } from "./eras.js";
+import { ERA_THEMES, eraForColorTheme, eraForIconTheme, iconThemeAfterToggle, randomEra, repairedColorTheme, statusText, stepEra, syncTarget, type EraThemeIds, type ThemeSetting } from "./eras.js";
+import { registerStage } from "./stage.js";
 
 const COLOR_THEME = "workbench.colorTheme";
 const ICON_THEME = "workbench.iconTheme";
@@ -113,19 +115,22 @@ export function activate(context: vscode.ExtensionContext): void {
   status.name = "aespa era";
   status.command = "aespa.chooseEra";
 
+  const stage = registerStage(context);
+
   const refreshStatus = () => {
     if (!config().get<boolean>("aespa.statusBar", true)) {
       status.hide();
       return;
     }
     const era = eraForColorTheme(currentColorTheme());
-    status.text = era ? `æ ${era.label.replace(/^aespa · /, "")}` : "æ aespa";
+    status.text = statusText(era, stage.level());
     status.tooltip = era ? `${era.label} (${era.year}). Click to switch era.` : "Pick an aespa era";
     status.show();
   };
 
   context.subscriptions.push(
     status,
+    stage.onDidChange(refreshStatus),
     vscode.commands.registerCommand("aespa.chooseEra", () => chooseEra(state)),
     vscode.commands.registerCommand("aespa.nextEra", () => applyEra(state, stepEra(currentColorTheme(), 1))),
     vscode.commands.registerCommand("aespa.previousEra", () => applyEra(state, stepEra(currentColorTheme(), -1))),

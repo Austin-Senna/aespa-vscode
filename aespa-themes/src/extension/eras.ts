@@ -39,6 +39,16 @@ export function eraForIconTheme(id: string | undefined): EraThemeIds | undefined
   return ERA_THEMES.find((e) => e.iconTheme === id);
 }
 
+/** An era's label without the group's name in front. */
+export function eraTitle(era: EraThemeIds): string {
+  return era.label.replace(/^aespa · /, "");
+}
+
+/** The status bar item: the era, and the level while the stage is on. */
+export function statusText(era: EraThemeIds | undefined, level: number | undefined): string {
+  return `æ ${era ? eraTitle(era) : "aespa"}${level === undefined ? "" : ` · LV ${level}`}`;
+}
+
 export type ThemeSetting = "color" | "icon";
 
 /**

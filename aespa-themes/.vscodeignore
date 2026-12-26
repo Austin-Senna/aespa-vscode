@@ -11,3 +11,4 @@ vitest.config.ts
 *.vsix
 resources/banner.jpg
 resources/screenshots/**
+media/stage/sprites.json
