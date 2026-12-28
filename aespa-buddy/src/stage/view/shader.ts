@@ -208,15 +208,18 @@ export function mountShader(canvas: HTMLCanvasElement, initial: Palette, opts: {
   addEventListener('resize', resize); addEventListener('pointermove', onMove, { passive: true }); document.addEventListener('visibilitychange', onVis);
   resize(); start(); if (opts.reduced) frame();
 
-  function tween(key: 'glitch' | 'portal', to: number, ms: number, ease: (x: number) => number, done?: () => void) {
+  function tween(key: 'glitch' | 'portal', to: number, ms: number, ease: (x: number) => number, done?: () => void, live: () => boolean = () => true) {
     const from = u[key], s = performance.now();
-    const step = () => { const k = Math.min(1, (performance.now() - s) / ms); u[key] = from + (to - from) * ease(k); if (opts.reduced) frame(); if (k < 1) requestAnimationFrame(step); else done?.(); };
+    const step = () => { if (!live()) return; const k = Math.min(1, (performance.now() - s) / ms); u[key] = from + (to - from) * ease(k); if (opts.reduced) frame(); if (k < 1) requestAnimationFrame(step); else done?.(); };
     requestAnimationFrame(step);
   }
+  let change = 0; // which palette change is under way; a newer one takes over from the blend on screen
   return {
     setPalette(p: Palette, animate = true) {
+      const mine = ++change;
       if (!animate || opts.reduced) { pal0 = pal1 = p; u.portal = 0; if (opts.reduced) frame(); return; }
-      pal1 = p; tween('portal', 1, 1000, inOut, () => { pal0 = p; u.portal = 0; });
+      if (u.portal > 0) { pal0 = u.portal < .5 ? pal0 : pal1; u.portal = 0; }
+      pal1 = p; tween('portal', 1, 1000, inOut, () => { if (mine === change) { pal0 = p; u.portal = 0; } }, () => mine === change);
     },
     glitch(amount: number, ms: number) { tween('glitch', amount, ms * .35, x => x * x, () => tween('glitch', 0, ms * .65, x => 1 - (1 - x) * (1 - x))); },
     destroy() { stop(); removeEventListener('resize', resize); removeEventListener('pointermove', onMove); document.removeEventListener('visibilitychange', onVis); },

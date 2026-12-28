@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -497,6 +497,18 @@ describe("stage store", () => {
     expect(store.read()).toEqual(startMembership());
     expect(store.update((membership) => membership)).toEqual(startMembership());
     expect(readdirSync(folder)).toEqual([]);
+  });
+
+  it("says a change was not saved when the file cannot be written, and keeps what was saved", () => {
+    const store = openStageStore(file);
+    store.update(add);
+    chmodSync(join(folder, "storage"), 0o500);
+    try {
+      expect(store.update(add)).toBeUndefined();
+    } finally {
+      chmodSync(join(folder, "storage"), 0o700);
+    }
+    expect(store.read().earned).toBe(1);
   });
 
   it("builds on what another window saved, and leaves no temporary file", () => {

@@ -7,7 +7,7 @@ import { balance, encoreMinutes, levelAt, levelProgress, news, shelfOf, standing
 import type { Mood } from "../mood.js";
 import { SPARKLE, giftPixels, type Tint } from "../pixels.js";
 import type { Scene } from "../scene.js";
-import { drawCard, mountBinder, openBinder } from "./cards.js";
+import { drawCard, mountBinder, openBinder, refreshBinder } from "./cards.js";
 import { mountCrowd } from "./crowd.js";
 import { element, make, showOnce, still } from "./dom.js";
 import { burst, carry, middleOf, type Point } from "./flight.js";
@@ -298,6 +298,9 @@ export function mountProgress(host: ProgressHost): Progress {
         }
       }
       showCards(next);
+      if (binder.open && scene && JSON.stringify(before?.minutes) !== JSON.stringify(next.minutes)) {
+        refreshBinder(album, next, scene.crew);
+      }
       showShelf();
       showTray();
     },

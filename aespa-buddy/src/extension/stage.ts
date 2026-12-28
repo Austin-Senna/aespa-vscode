@@ -136,7 +136,7 @@ async function resetProgress(progress: StageProgress): Promise<void> {
   const reset = "Reset";
   const answer = await vscode.window.showWarningMessage("Reset your aespa Buddy progress?", { modal: true, detail: "Your level, streams, every member's gifts and all photocards go back to the start. This cannot be undone." }, reset);
   if (answer === reset && !progress.change(startMembership)) {
-    void vscode.window.showErrorMessage("Your progress was not reset: its file cannot be read, or a newer version of aespa Buddy saved it.");
+    void vscode.window.showErrorMessage("Your progress was not reset: its file cannot be read or written, or a newer version of aespa Buddy saved it.");
   }
 }
 

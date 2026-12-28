@@ -104,7 +104,8 @@ function cell(page: AlbumPage, member: string, minutes: number, ink: string): HT
 }
 
 /** Open the binder at the era on stage. */
-export function openBinder(album: readonly AlbumPage[], { minutes }: Membership, onStage: string): void {
+/** Draw the binder's heading and pages. Returns the page of the era on stage. */
+function fillBinder(album: readonly AlbumPage[], { minutes }: Membership, onStage: string): HTMLElement | undefined {
   element("heading").textContent = `Cards ${cardsEarned(minutes)}/${CARD_COUNT}`;
   const ink = getComputedStyle(document.body).getPropertyValue("--ink");
   const pages = element("pages");
@@ -119,10 +120,24 @@ export function openBinder(album: readonly AlbumPage[], { minutes }: Membership,
       return section;
     }),
   );
+  return current;
+}
+
+export function openBinder(album: readonly AlbumPage[], membership: Membership, onStage: string): void {
+  const current = fillBinder(album, membership, onStage);
   element<HTMLDialogElement>("binder").showModal();
   // The pages have nothing to press, so they take the focus themselves, to scroll by keyboard.
+  const pages = element("pages");
   pages.focus();
   current?.scrollIntoView({ block: "center" });
+}
+
+/** Draw the open binder again from what is saved now, where it is scrolled to. */
+export function refreshBinder(album: readonly AlbumPage[], membership: Membership, onStage: string): void {
+  const pages = element("pages");
+  const { scrollTop } = pages;
+  fillBinder(album, membership, onStage);
+  pages.scrollTop = scrollTop;
 }
 
 export function mountBinder(): void {

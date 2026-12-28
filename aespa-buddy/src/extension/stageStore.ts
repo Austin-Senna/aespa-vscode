@@ -10,7 +10,7 @@ export interface StageStore {
   read(): Membership;
   /**
    * Apply a change to what is on disk now and save the result, unless the change returned what it was given.
-   * Returns undefined, with nothing changed, when the file is not this version's to write.
+   * Returns undefined, with nothing changed, when the file is not this version's to write or could not be written.
    */
   update(change: (membership: Membership) => Membership): Membership | undefined;
 }
@@ -58,14 +58,19 @@ export function openStageStore(file: string): StageStore {
       const before = contents.kind === "save" ? contents.membership : startMembership();
       const after = change(before);
       if (after !== before) {
-        mkdirSync(dirname(file), { recursive: true });
-        if (contents.kind === "corrupt") {
-          // Keep it to look at, rather than write over it.
-          renameSync(file, `${file}.unreadable`);
+        try {
+          mkdirSync(dirname(file), { recursive: true });
+          if (contents.kind === "corrupt") {
+            // Keep it to look at, rather than write over it.
+            renameSync(file, `${file}.unreadable`);
+          }
+          const temp = `${file}.${process.pid}.tmp`;
+          writeFileSync(temp, JSON.stringify(after));
+          renameSync(temp, file);
+        } catch {
+          // A full disk or a folder that cannot be written: what was earned is not shown as saved.
+          return undefined;
         }
-        const temp = `${file}.${process.pid}.tmp`;
-        writeFileSync(temp, JSON.stringify(after));
-        renameSync(temp, file);
       }
       last = after;
       return after;
