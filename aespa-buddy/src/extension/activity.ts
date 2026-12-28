@@ -1,5 +1,6 @@
 /** What the stage follows in the editor, its terminals and its tasks. Commits are in git.ts. */
 import * as vscode from "vscode";
+import { commands } from "../stage/commands.js";
 
 /** Whether a document is something you write, not an output channel, a settings page or one side of a diff. */
 function isYours({ uri }: vscode.TextDocument): boolean {
@@ -55,13 +56,20 @@ export function onCleanTask(listener: () => void): vscode.Disposable {
 }
 
 /**
- * Call back when a command starts in one of this window's terminals. It needs shell integration, which VS Code sets up for the usual shells.
+ * Call back when you start a command in one of this window's terminals. It needs shell integration, which VS Code sets up for the usual shells.
  * The start rather than the end, because by then zsh can report the command line as empty.
+ * A task's own command is left out: the task is what counts there.
  */
 export function onCommand(listener: () => void): vscode.Disposable {
-  return vscode.window.onDidStartTerminalShellExecution((e) => {
-    if (e.execution.commandLine.value.trim() !== "") {
-      listener();
-    }
-  });
+  const mine = commands<vscode.TaskExecution>(listener);
+  return vscode.Disposable.from(
+    vscode.tasks.onDidStartTask((e) => mine.taskStarted(e.execution)),
+    vscode.tasks.onDidStartTaskProcess((e) => mine.taskProcess(e.execution, e.processId)),
+    vscode.tasks.onDidEndTask((e) => mine.taskEnded(e.execution)),
+    vscode.window.onDidStartTerminalShellExecution((e) => {
+      if (e.execution.commandLine.value.trim() !== "") {
+        void e.terminal.processId.then(mine.command);
+      }
+    }),
+  );
 }

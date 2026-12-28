@@ -56,8 +56,11 @@ function readSettings(): ClaudeSettings {
   return raw;
 }
 
-/** Keep a copy of the settings as they are, then replace them in one step, so Claude Code never finds half a file. */
-function writeSettings(settings: ClaudeSettings): void {
+/**
+ * Replace the settings in one step, so Claude Code never finds half a file. `keepCopy` first copies them as they are:
+ * connecting does, so the copy is the file from before the hooks, and disconnecting leaves that copy alone.
+ */
+function writeSettings(settings: ClaudeSettings, keepCopy: boolean): void {
   // Settings kept elsewhere through a link are changed there, and the link stays.
   let target = settingsFile();
   let mode = 0o600;
@@ -65,7 +68,9 @@ function writeSettings(settings: ClaudeSettings): void {
   if (statSync(target, { throwIfNoEntry: false })) {
     target = realpathSync(target);
     mode = statSync(target).mode & 0o777;
-    copyFileSync(target, `${settingsFile()}.aespa-buddy-backup`);
+    if (keepCopy) {
+      copyFileSync(target, `${settingsFile()}.aespa-buddy-backup`);
+    }
   }
   const temp = `${target}.aespa-buddy-tmp`;
   writeFileSync(temp, `${JSON.stringify(settings, null, 2)}\n`, { mode });
@@ -108,7 +113,7 @@ export async function connectClaude(extensionUri: vscode.Uri): Promise<boolean> 
     }
     installHook(extensionUri);
     // Read again: Claude Code may have changed its settings while the question was open.
-    writeSettings(withHooks(readSettings()));
+    writeSettings(withHooks(readSettings()), true);
     void vscode.window.showInformationMessage("Claude Code is connected. Sessions you start from now on earn streams while aespa Buddy is on.");
     return true;
   } catch (error) {
@@ -125,7 +130,7 @@ export function disconnectClaude(): boolean {
       void vscode.window.showInformationMessage("Claude Code is not connected to aespa Buddy.");
       return true;
     }
-    writeSettings(withoutHooks(settings));
+    writeSettings(withoutHooks(settings), false);
     void vscode.window.showInformationMessage("Claude Code is disconnected. Its log and hook script are still in ~/.claude/aespa-buddy, which you can delete.");
     return true;
   } catch (error) {

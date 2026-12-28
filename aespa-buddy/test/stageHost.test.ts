@@ -37,6 +37,9 @@ const editor = vi.hoisted(() => {
     saves: new Emitter(),
     commandStarts: new Emitter(),
     tasks: new Emitter(),
+    taskStarts: new Emitter(),
+    taskProcesses: new Emitter(),
+    taskEnds: new Emitter(),
     configuration: new Emitter(),
     windowState: new Emitter(),
     window: { focused: true },
@@ -88,7 +91,12 @@ vi.mock("vscode", () => ({
     onDidChange: (listener: never) => editor.now.extensions.event(listener),
   },
   StatusBarAlignment: { Right: 2 },
-  tasks: { onDidEndTaskProcess: (listener: never) => editor.now.tasks.event(listener) },
+  tasks: {
+    onDidStartTask: (listener: never) => editor.now.taskStarts.event(listener),
+    onDidStartTaskProcess: (listener: never) => editor.now.taskProcesses.event(listener),
+    onDidEndTaskProcess: (listener: never) => editor.now.tasks.event(listener),
+    onDidEndTask: (listener: never) => editor.now.taskEnds.event(listener),
+  },
   window: {
     get state() {
       return editor.now.window;
@@ -125,7 +133,7 @@ const { activate } = await import("../src/extension/extension.js");
 
 const NOON = new Date(2026, 5, 10, 12).getTime();
 const ROOT = resolve(import.meta.dirname, "..");
-const EDITOR_EVENTS = ["edits", "selections", "scrolls", "editors", "debugStarts", "debugStops", "beforeSaves", "saves", "commandStarts", "tasks", "windowState"] as const;
+const EDITOR_EVENTS = ["edits", "selections", "scrolls", "editors", "debugStarts", "debugStops", "beforeSaves", "saves", "commandStarts", "tasks", "taskStarts", "taskProcesses", "taskEnds", "windowState"] as const;
 
 describe("the stage in VS Code", () => {
   let folder: string;
@@ -158,7 +166,8 @@ describe("the stage in VS Code", () => {
     editor.now.beforeSaves.fire({ document });
     editor.now.saves.fire(document);
   };
-  const run = (value: string) => editor.now.commandStarts.fire({ execution: { commandLine: { value } } });
+  /** A command starts in the terminal with this process. The id comes back at once here; in the editor it is a promise. */
+  const run = (value: string, pid = 1) => editor.now.commandStarts.fire({ execution: { commandLine: { value } }, terminal: { processId: { then: (use: (pid: number) => void) => use(pid) } } });
   const saved = () => JSON.parse(readFileSync(join(folder, "membership.json"), "utf8"));
   const listening = () => EDITOR_EVENTS.map((event) => editor.now[event].listeners.size);
 
@@ -386,6 +395,27 @@ describe("the stage in VS Code", () => {
     expect(saved().earned).toBe(2);
   });
 
+  it("pays a task once, not again for the command the task runs in its terminal", () => {
+    start({ "aespaBuddy.enabled": true });
+    const execution = {};
+    editor.now.taskStarts.fire({ execution });
+    // The editor reports the task's command before the task's process, and your own command can land in between.
+    run("npm run build", 7);
+    run("ls", 1);
+    expect(existsSync(join(folder, "membership.json"))).toBe(false);
+    editor.now.taskProcesses.fire({ execution, processId: 7 });
+    expect(saved().earned).toBe(1);
+    editor.now.tasks.fire({ execution, exitCode: 0 });
+    editor.now.taskEnds.fire({ execution });
+    expect(saved().earned).toBe(4);
+    // A task that keeps the terminal and runs again is still the task.
+    vi.advanceTimersByTime(60_000);
+    run("npm run build", 7);
+    expect(saved().earned).toBe(4);
+    run("ls", 1);
+    expect(saved().earned).toBe(5);
+  });
+
   describe("with Git", () => {
     let repository: { state: { HEAD: { name: string; commit: string }; onDidChange: unknown }; getCommit: (hash: string) => Promise<{ parents: string[] }> };
     let changes: InstanceType<typeof editor.Emitter>;
@@ -495,6 +525,8 @@ describe("the stage in VS Code", () => {
       expect(readFileSync(join(claude, "aespa-buddy", "hook.py"), "utf8")).toBe(readFileSync(join(ROOT, "claude-hook/hook.py"), "utf8"));
       await command("aespaBuddy.disconnectClaude");
       expect(settings()).toEqual(theirs);
+      // The copy is still the file from before the hooks.
+      expect(readFileSync(join(claude, "settings.json.aespa-buddy-backup"), "utf8")).toBe(text);
       expect(readdirSync(claude).sort()).toEqual(["aespa-buddy", "settings.json", "settings.json.aespa-buddy-backup"]);
     });
 
