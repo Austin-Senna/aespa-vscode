@@ -4,6 +4,8 @@
 
 Twelve VS Code themes, one per aespa era. Each era is a color theme plus a matching file icon theme, and one command switches both.
 
+Want company while you code? [aespa Buddy](https://marketplace.visualstudio.com/items?itemName=AustinSenna.aespa-buddy) is a separate extension with a pixel Karina, Giselle, Winter or Ningning who sings beside your editor and can follow these eras.
+
 ## The eras
 
 ![All twelve eras](resources/screenshots/eras.jpg)

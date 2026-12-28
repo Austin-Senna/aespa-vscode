@@ -1,6 +1,6 @@
 # Change Log
 
-## [Unreleased]
+## [0.1.4] - 2026-12-26
 
 - Six eras now take their page, accents and status bar from the aespa fansite's era colors. Syntax colors are unchanged apart from three Armageddon tones nudged to stay distinct from plain text.
   - Black Mamba: a deeper violet page, an electric violet status bar and a mint second accent.

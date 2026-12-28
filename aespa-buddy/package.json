@@ -1,0 +1,170 @@
+{
+  "name": "aespa-buddy",
+  "displayName": "aespa Buddy",
+  "description": "A pixel Karina, Giselle, Winter or Ningning beside your editor. She sings while you, or Claude Code, write code, and your work earns fans, gifts and photocards.",
+  "version": "0.1.0",
+  "publisher": "AustinSenna",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Austin-Senna/aespa-vscode.git",
+    "directory": "aespa-buddy"
+  },
+  "license": "MIT",
+  "type": "module",
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#0B0B10",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/Austin-Senna/aespa-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/Austin-Senna/aespa-vscode/issues"
+  },
+  "vsce": {
+    "baseContentUrl": "https://github.com/Austin-Senna/aespa-vscode/blob/main/aespa-buddy",
+    "baseImagesUrl": "https://raw.githubusercontent.com/Austin-Senna/aespa-vscode/main/aespa-buddy"
+  },
+  "keywords": [
+    "aespa",
+    "kpop",
+    "karina",
+    "giselle",
+    "winter",
+    "ningning",
+    "pixel art",
+    "coding buddy",
+    "pet",
+    "claude",
+    "claude code"
+  ],
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.cjs",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aespaBuddy.show",
+        "title": "Show",
+        "category": "aespa Buddy"
+      },
+      {
+        "command": "aespaBuddy.toggle",
+        "title": "Toggle",
+        "category": "aespa Buddy"
+      },
+      {
+        "command": "aespaBuddy.chooseEra",
+        "title": "Choose Era",
+        "category": "aespa Buddy"
+      },
+      {
+        "command": "aespaBuddy.nextEra",
+        "title": "Next Era",
+        "category": "aespa Buddy"
+      },
+      {
+        "command": "aespaBuddy.previousEra",
+        "title": "Previous Era",
+        "category": "aespa Buddy"
+      },
+      {
+        "command": "aespaBuddy.connectClaude",
+        "title": "Connect Claude Code",
+        "category": "aespa Buddy"
+      },
+      {
+        "command": "aespaBuddy.disconnectClaude",
+        "title": "Disconnect Claude Code",
+        "category": "aespa Buddy"
+      },
+      {
+        "command": "aespaBuddy.resetProgress",
+        "title": "Reset Progress",
+        "category": "aespa Buddy"
+      }
+    ],
+    "configuration": {
+      "title": "aespa Buddy",
+      "properties": {
+        "aespaBuddy.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the stage in the secondary side bar, and let coding, saves, terminal commands, tasks, commits and connected Claude Code sessions earn streams for your level, gifts and photocards, even with the view hidden. All of it stays on this machine. While this is off, nothing listens to your editor."
+        },
+        "aespaBuddy.followTheme": {
+          "type": "boolean",
+          "default": true,
+          "description": "With the aespa Themes extension installed and one of its color themes active, show that era on the stage, and change the color theme when you change era there. Turn off, or use any other theme, and the stage keeps an era of its own."
+        },
+        "aespaBuddy.statusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a button with your level in the status bar, which opens the stage. It also counts down an encore."
+        },
+        "aespaBuddy.claude.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Let Claude Code sessions earn streams, and have her sing while they work. Does nothing until you run \"aespa Buddy: Connect Claude Code\"."
+        },
+        "aespaBuddy.claude.scope": {
+          "type": "string",
+          "default": "all",
+          "enum": [
+            "all",
+            "workspace"
+          ],
+          "enumDescriptions": [
+            "Every Claude Code session on this machine, wherever it runs. Each is paid for once, however many windows are open.",
+            "Only sessions working in this window's folders."
+          ],
+          "description": "Which Claude Code sessions count."
+        }
+      }
+    },
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "aespa-buddy",
+          "title": "aespa Buddy",
+          "icon": "resources/stage.svg"
+        }
+      ]
+    },
+    "views": {
+      "aespa-buddy": [
+        {
+          "type": "webview",
+          "id": "aespaBuddy.stage",
+          "name": "Stage",
+          "when": "config.aespaBuddy.enabled"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/stage-sprites.cjs",
+    "bundle": "npm run bundle:extension && npm run bundle:stage",
+    "bundle:extension": "esbuild src/extension/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.cjs --minify",
+    "bundle:stage": "esbuild src/stage/view/main.ts --bundle --platform=browser --format=iife --target=es2022 --outfile=dist/stage.js --minify",
+    "check-types": "tsc --noEmit && tsc --noEmit -p src/stage/view",
+    "test": "npm run build && vitest run",
+    "vscode:prepublish": "npm run build && npm run bundle",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "22.x",
+    "@types/vscode": "1.107.0",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "^0.27.7",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
